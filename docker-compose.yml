@@ -1,0 +1,22 @@
+services:
+  db-local:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: school
+      POSTGRES_PASSWORD: school
+      POSTGRES_DB: school_local
+    ports: ["5433:5432"]
+    volumes: [db_local_data:/var/lib/postgresql/data]
+
+  db-cloud:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: school
+      POSTGRES_PASSWORD: school
+      POSTGRES_DB: school_cloud
+    ports: ["5434:5432"]
+    volumes: [db_cloud_data:/var/lib/postgresql/data]
+
+volumes:
+  db_local_data:
+  db_cloud_data:
