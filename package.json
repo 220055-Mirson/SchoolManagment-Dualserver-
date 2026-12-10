@@ -99,9 +99,11 @@
   "scripts": {
   "test": "echo \"Error: no test specified\" && exit 1",
   "dev:local": "npm run dev -w @school/local-server",
+  "dev:web": "npm run dev -w @school/web",
+  "build:web": "npm run build -w @school/web",
   "dev:cloud": "npm run dev -w @school/cloud-server",
   "dev:sync": "npm run dev -w @school/sync-service",
-  "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/local-server && tsc --noEmit -p packages/cloud-server && tsc --noEmit -p packages/sync-service",
+  "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/local-server && tsc --noEmit -p packages/cloud-server && tsc --noEmit -p packages/sync-service && tsc --noEmit -p packages/web",
   "db:migrate:local": "npm run db:migrate -w @school/local-server",
   "db:migrate:cloud": "npm run db:migrate -w @school/cloud-server",
   "db:seed:local": "npm run db:seed -w @school/local-server",
