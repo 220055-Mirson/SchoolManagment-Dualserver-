@@ -11,4 +11,4 @@ dotenv.config({ path: envPath });
 const url = process.env.LOCAL_DATABASE_URL;
 if (!url) throw new Error("LOCAL_DATABASE_URL em falta no .env");
 
-await runMigrations(url);
+await runMigrations(url, { includeLocal: true });

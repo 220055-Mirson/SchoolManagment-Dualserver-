@@ -5,6 +5,7 @@ const BASE = ["created_at", "updated_at", "version", "deleted_at"];
 
 // Lista fixa de colunas por entidade: nunca se usam nomes vindos do pedido
 export const SYNC_COLUMNS: Record<SyncEntity, string[]> = {
+    teaching_assignments: ["id", "teacher_id", "subject_id","class_id", ...BASE],
   users: ["id", "email", "password_hash", "full_name", "role", "is_active", ...BASE],
   students: ["id", "user_id", "student_number", "full_name", "birth_date", "guardian_name", "guardian_phone", ...BASE],
   teachers: ["id", "user_id", "full_name", "phone", ...BASE],

@@ -1,5 +1,6 @@
 import pg from "pg";
 import { createPool, requireEnv, type SyncItem } from "@school/shared";
+import { pullBatch } from "./pull";
 
 const localUrl = requireEnv("LOCAL_DATABASE_URL");
 const pool = createPool(localUrl);
@@ -141,12 +142,30 @@ async function main() {
       backoff = MIN_BACKOFF_MS;
       continue;
     }
+
+    // Fila de envio vazia: vai buscar o que a cloud tem de novo
     if (outcome === "idle") {
-      offline = false;
-      backoff = MIN_BACKOFF_MS;
-      await sleep(IDLE_MS);
-      continue;
+      let pulled: PushOutcome;
+      try {
+        pulled = await pullBatch(pool, cloudUrl, syncKey);
+      } catch (erro) {
+        console.error("Erro inesperado no pull:", (erro as Error).message);
+        pulled = "idle";
+      }
+      if (pulled === "progress") {
+        offline = false;
+        backoff = MIN_BACKOFF_MS;
+        continue;
+      }
+      if (pulled === "idle") {
+        offline = false;
+        backoff = MIN_BACKOFF_MS;
+        await sleep(IDLE_MS);
+        continue;
+      }
+      outcome = "offline";
     }
+
     offline = true;
     console.warn(`Cloud indisponível. Nova tentativa em ${Math.round(backoff / 1000)}s.`);
     await sleep(backoff);
