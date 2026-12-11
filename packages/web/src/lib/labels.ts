@@ -19,6 +19,18 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { to: "/", label: "Painel", description: "Visão geral", roles: ["admin", "secretary", "finance"] },
   {
+    to: "/turmas",
+    label: "Turmas",
+    description: "Turmas, alunos matriculados e professores por disciplina",
+    roles: ["admin", "secretary", "finance"],
+  },
+  {
+    to: "/disciplinas",
+    label: "Disciplinas",
+    description: "Lista de disciplinas da escola",
+    roles: ["admin", "secretary", "finance"],
+  },
+  {
     to: "/utilizadores",
     label: "Utilizadores",
     description: "Criar e gerir contas de funcionários, professores e alunos",

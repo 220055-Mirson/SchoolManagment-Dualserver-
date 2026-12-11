@@ -47,3 +47,9 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   }
   return data as T;
 }
+
+
+export const errorMessage = (err: unknown) => (err instanceof ApiError ? err.message : "Erro inesperado.");
+
+export const fieldErrorOf = (err: unknown, field: string) =>
+  err instanceof ApiError ? err.fieldErrors.find((f) => f.field === field)?.message : undefined;
